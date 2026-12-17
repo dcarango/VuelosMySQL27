@@ -23,7 +23,7 @@ public class MainMenu {
             userMethods.myPrinter("Elige una opción: ");
             userMethods.myPrinter("1. Listar tripulación de un vuelo");
             userMethods.myPrinter("2. Actualizar un pasaje");
-            userMethods.myPrinter("3. ");
+            userMethods.myPrinter("3. Eliminar pasaje");
             userMethods.myPrinter("0. Exit.");
             processOption(requestOption());
         }while(!exitMenu);
@@ -85,7 +85,38 @@ public class MainMenu {
                 pasajeMenu.showMenu(pasaje);
             }
             case "3" -> {
-
+                userMethods.myPrinter("Selecciona uno de los siguientes códigos de vuelo: ");
+                List<String> vuelos;
+                PasajeDTO pasaje = new PasajeDTO();
+                boolean codVueloOK = false;
+                String codVuelo = "";
+                String nombrePasajero = "";
+                try {
+                    vuelos = vueloServices.codVuelos();
+                    for (String vuelo : vuelos){
+                        userMethods.myPrinter(vuelo);
+                    }
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+                while (!codVueloOK) {
+                    codVuelo = userMethods.requestString("Introduce el codigo del vuelo: ");
+                    if (vuelos.contains(codVuelo)){
+                        codVueloOK = true;
+                        pasaje.setCodVuelo(codVuelo);
+                    }
+                }
+                List<String> nombres = pasajeroServices.getNombresByVuelo(codVuelo);
+                for (String nombre : nombres){
+                    userMethods.myPrinter(nombre);
+                }
+                while (!nombres.contains(nombrePasajero)){
+                    nombrePasajero = userMethods.requestString("Introduce el nombre del pasajero: ");
+                }
+                pasaje.setNombrePasajero(nombrePasajero);
+                userMethods.myPrinter("Pasaje seleccionado correctamente.");
+                pasajeServices.borrarPasaje(pasaje);
+                userMethods.myPrinter("borrado.");
             }
 
             default -> userMethods.myPrinter("Wrong option.");

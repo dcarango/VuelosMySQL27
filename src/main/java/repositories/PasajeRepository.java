@@ -46,4 +46,21 @@ public class PasajeRepository {
         updateOK = true;
         return updateOK;
     }
+
+    public void borrarPasajeEntity(PasajeDTO pasajeDTO) {
+        //necesito recuperar el pasaje a modificar dentro del contexto para poder volcar los cambios
+        //en la base de datos dentro del contexto que los modifica
+        Pasaje pasaje = new Pasaje();
+        EntityManager em = emf.createEntityManager();
+        //como voy a modificar la base de datos necesito transacción
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        Query selectPasaje = em.createQuery("from Pasaje p where p.pasajero.nombre like :nombrePasajero and p.vuelo.id like :codVuelo");
+        selectPasaje.setParameter("nombrePasajero", pasajeDTO.getNombrePasajero());
+        selectPasaje.setParameter("codVuelo", pasajeDTO.getCodVuelo());
+        pasaje = (Pasaje) selectPasaje.getSingleResultOrNull();
+        em.remove(pasaje);
+        tx.commit();
+        em.close();
+    }
 }

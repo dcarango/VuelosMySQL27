@@ -12,11 +12,11 @@ public class Tripulacion {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "VUELO_IDENTIFICADOR", nullable = false)
-    private Vuelo vueloIdentificador;
+    private Vuelo vuelo;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PERSONAL_CODIGO", nullable = false)
-    private Personal personalCodigo;
+    private Personal personal;
 
     @Column(name = "PUESTO", length = 10)
     private String puesto;
@@ -29,20 +29,20 @@ public class Tripulacion {
         this.id = id;
     }
 
-    public Vuelo getVueloIdentificador() {
-        return vueloIdentificador;
+    public Vuelo getVuelo() {
+        return vuelo;
     }
 
-    public void setVueloIdentificador(Vuelo vueloIdentificador) {
-        this.vueloIdentificador = vueloIdentificador;
+    public void setVuelo(Vuelo vuelo) {
+        this.vuelo = vuelo;
     }
 
-    public Personal getPersonalCodigo() {
-        return personalCodigo;
+    public Personal getPersonal() {
+        return personal;
     }
 
-    public void setPersonalCodigo(Personal personalCodigo) {
-        this.personalCodigo = personalCodigo;
+    public void setPersonal(Personal personal) {
+        this.personal = personal;
     }
 
     public String getPuesto() {

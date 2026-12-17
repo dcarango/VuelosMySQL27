@@ -12,11 +12,11 @@ public class Pasaje {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PASAJERO_COD", nullable = false)
-    private Pasajero pasajeroCod;
+    private Pasajero pasajero;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "IDENTIFICADOR", nullable = false)
-    private Vuelo identificador;
+    private Vuelo vuelo;
 
     @Column(name = "NUMASIENTO")
     private Short numasiento;
@@ -35,20 +35,20 @@ public class Pasaje {
         this.id = id;
     }
 
-    public Pasajero getPasajeroCod() {
-        return pasajeroCod;
+    public Pasajero getPasajero() {
+        return pasajero;
     }
 
-    public void setPasajeroCod(Pasajero pasajeroCod) {
-        this.pasajeroCod = pasajeroCod;
+    public void setPasajero(Pasajero pasajero) {
+        this.pasajero = pasajero;
     }
 
-    public Vuelo getIdentificador() {
-        return identificador;
+    public Vuelo getVuelo() {
+        return vuelo;
     }
 
-    public void setIdentificador(Vuelo identificador) {
-        this.identificador = identificador;
+    public void setVuelo(Vuelo vuelo) {
+        this.vuelo = vuelo;
     }
 
     public Short getNumasiento() {

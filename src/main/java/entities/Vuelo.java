@@ -11,7 +11,7 @@ import java.util.Set;
 public class Vuelo {
     @Id
     @Column(name = "IDENTIFICADOR", nullable = false, length = 10)
-    private String id;
+    private String identificador;
 
     @Column(name = "AEROPUERTO_ORIGEN", length = 10)
     private String aeropuertoOrigen;
@@ -25,18 +25,18 @@ public class Vuelo {
     @Column(name = "FECHA_VUELO")
     private LocalDate fechaVuelo;
 
-    @OneToMany(mappedBy = "identificador")
+    @OneToMany(mappedBy = "vuelo")
     private Set<Pasaje> pasajes = new LinkedHashSet<>();
 
-    @OneToMany(mappedBy = "vueloIdentificador")
-    private Set<Tripulacion> tripulacions = new LinkedHashSet<>();
+    @OneToMany(mappedBy = "vuelo")
+    private Set<Tripulacion> tripulacion = new LinkedHashSet<>();
 
-    public String getId() {
-        return id;
+    public String getIdentificador() {
+        return identificador;
     }
 
-    public void setId(String id) {
-        this.id = id;
+    public void setIdentificador(String identificador) {
+        this.identificador = identificador;
     }
 
     public String getAeropuertoOrigen() {
@@ -79,12 +79,12 @@ public class Vuelo {
         this.pasajes = pasajes;
     }
 
-    public Set<Tripulacion> getTripulacions() {
-        return tripulacions;
+    public Set<Tripulacion> getTripulacion() {
+        return tripulacion;
     }
 
-    public void setTripulacions(Set<Tripulacion> tripulacions) {
-        this.tripulacions = tripulacions;
+    public void setTripulacion(Set<Tripulacion> tripulacion) {
+        this.tripulacion = tripulacion;
     }
 
 }

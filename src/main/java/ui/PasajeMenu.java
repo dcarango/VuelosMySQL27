@@ -32,7 +32,7 @@ public class PasajeMenu {
     private void processOption(String option){
         UserMethods userMethods = new UserMethods();
         PasajeServices pasajeServices = new PasajeServices();
-        pasajeDTO = pasajeServices.selectPasaje(pasajeDTO);
+        //pasajeDTO = pasajeServices.selectPasaje(pasajeDTO);
         switch(option){
             case "0" -> exitMenu = true;
             case "1" -> {
