@@ -1,0 +1,51 @@
+guion:
+
+1 - Creación del Docker.
+docker run --name "MysqlBiblioteca" -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD="admin" -e MYSQL_DATABASE="BIBLIOTECA" mysql:latest
+
+2 - Creación del proyecto.
+
+	a. Seleccionar Jakarta EE.
+	b. Template: Libraty
+	c. Dependencies: Persistence (JPA) Implementatios: Hibernate
+
+3 - Dependencias.
+
+	a. Revisar versión la versión de junit.
+	b. Añadir la dependencia para la base de datos.
+
+4 - Conectar InteliJ con la base de datos.
+	
+	a. Database -> New -> MySQL (En este caso)
+	b. Port:3307 User:root Password:admin database:BIBLIOTECA
+
+5 - Ejecutar script.
+
+	a. Ir al script y darle a <data source>
+	b. Luego ejecutamos el script sobre esa data source.
+
+6 - Generar persistence.xml.
+
+	a. Tres punticos de la parte derecha -> Persistence
+	b. Entramos en persistence.xml
+	c. Creamos la estructura (copiar y cambiar)
+	d. Recordar que el puerto debe ser el mismo.
+
+7 - Generar las entidades.
+
+	a. Persistence -> click derecho en "default" -> New -> JPA
+	b. Target package: entities
+	c. Generar las estructura seleccionar las referencias.
+
+8 - Generar estructura.
+	
+	a. Paquetes: 
+		dataBase (copiar y pegar)
+		entities (se genera con el JPA)
+		dtos (dependiendo de los datos)
+		repositories (para las consultas)
+		services (comunicación entre ui y repo)
+		ui (ventana)
+		myLib (copiar y pegar)
+
+		

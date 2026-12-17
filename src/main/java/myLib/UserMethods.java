@@ -10,11 +10,9 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.regex.PatternSyntaxException;
 
-import static java.lang.IO.println;
-
 public class UserMethods {
     public void myPrinter(String message){
-        println(message);
+        System.out.println(message);
     }
 
     public Integer requestInteger(String message){
