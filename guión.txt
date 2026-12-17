@@ -1,0 +1,11 @@
+docker run --name "Oracle26" -d -it -p 1522:1521 -e ORACLE_PASSWORD="root" -e ORACLE_DATABASE="SaludLaboral" -e APP_USER="adminSalud" -e APP_USER_PASSWORD="password" gvenzl/oracle-free:23-slim
+
+
+Oracle -
+Primero - Escoger Jakarta EE, Templarte - Library (JAVA 21)
+Segundo - Dependencia: Persistence JPA y Hibernate
+Tercero - Dependencia del Oracle en el pom Ojdbc17
+Cuarto - Crear database. Connection type: Service Name. Port: 1522. Service: SaludLaboral. User: amdinSalud. Password: password.
+Quinto - Ir al persistence.xml y agregar valores
+Sexto - Crear la clase dataBase con el Emf.
+
